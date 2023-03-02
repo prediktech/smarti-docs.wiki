@@ -1,1 +1,0 @@
-The task of simplifying the assessment and checklist modules into a single module
