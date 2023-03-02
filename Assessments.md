@@ -1,1 +1,3 @@
 Assessment Requirements
+
+[[Simplified Assessments]]
