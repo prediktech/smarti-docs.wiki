@@ -1,0 +1,1 @@
+Sample module to be used to build new modules
