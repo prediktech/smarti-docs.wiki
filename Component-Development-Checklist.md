@@ -45,3 +45,4 @@ Using this checklist will ensure key elements are not forgotten, choose the sect
 - [ ] register the new Menu Items
 - [ ] create the UI components needed to manage and use the new module
   - before creating a component make sure there isn't already a similar component that can be used. (check the `shared` folder)
+- [ ] create e2e tests for the new module
