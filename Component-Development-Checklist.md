@@ -22,25 +22,26 @@ Using this checklist will ensure key elements are not forgotten, choose the sect
 - [ ] Define the new workflow
 - [ ] Update the AppSettings to make sure the new module can be enabled
 - [ ] Create a new folder under server/src/core(v2)/moduleName/
-- [ ] Copy the sample backend files from server/sample, this contains
-    * x.schema.ts - to define the Entity and Schema
+- [ ] Copy the sample backend files from `server/sample/base` or `server/sample/workflow`, this contains
+  There are two samples one is a basic module without workflow and the other has workflow enabled, the key difference is that the workflow needs to know 
+  who is asking for information so that the result permissions can be generated.
+    * x.schema.ts - to define the JOI schema, Entity and Schema
     * x.service.ts - service extending the BaseService that handles most crud operations and paged requests
     * x.gateway.ts - socket communication (EVENTS need to be defined)
     * x.controller.ts - RESTful endpoints
-- [ ] create a JOI schema for the entity
+- [ ] if you have workflows make sure you add the `ResultPermissions` to returned records so the frontend can apply permissions correctly
 - [ ] register you new files in the core.module.ts or corev2.module.ts
 - [ ] Update the export and import scripts
 - [ ] if this is affecting existing data write an upgrade script, the upgrade script will also seed the required statuses and workflows
  
 # Front End
 - [ ] add the API endpoints
-- [ ] create a new store
+- [ ] copy required files from the `app/sample` folder (TODO)
+- [ ] create a new store based on the sample
 - [ ] setup store sockets
 - [ ] if there is data that needs to be setup during login add it to `async function companyChanged() {...}` on the companyStore
-- [ ] create a new view file if there are menu items that go to new pages, make sure you only can see this based on roles
+- [ ] copy the sample view and CRUD components files to use as a starting point
 - [ ] register the new RouteNames and Routes
+- [ ] register the new Menu Items
 - [ ] create the UI components needed to manage and use the new module
-  - Simple pattern is under `app/src/components/ModuleName`
-  - then create a `admin` folder for components that are used to configure or manage the module
-  - add other components under the `ModuleName` folder
   - before creating a component make sure there isn't already a similar component that can be used. (check the `shared` folder)
